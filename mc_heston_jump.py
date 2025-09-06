@@ -2,10 +2,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 from time import perf_counter, sleep
 from os import system
-from numba import njit
 
 
-@njit
 def add_jumps(reps, times, dt, lda, muj, sigmaj, J, jumps):
     '''returns the jump component for a diffusion process'''
     J = np.cumsum(J)
@@ -24,7 +22,6 @@ def add_jumps(reps, times, dt, lda, muj, sigmaj, J, jumps):
     return np.reshape(J, (times, reps))
 
 
-@njit
 def MC_heston_j(reps, periods, dt, v0, k, theta, eta, rho, mu, s0, lda, muj, sigmaj, J, G, jumps):
     ''' returns N trajectories from an Heston model, with jumps'''
     v = np.full(shape=reps, fill_value=v0)

@@ -3,10 +3,8 @@ from os import system, name
 
 import numpy as np
 import matplotlib.pyplot as plt
-from numba import njit
 
 
-@njit
 def HW(times, reps, r0, th, a, dt, sigma, W):
     '''1 factor Hull-White model
     W, th and a are matrix of shape (times, reps)'''
@@ -19,7 +17,6 @@ def HW(times, reps, r0, th, a, dt, sigma, W):
 
 #------------------------------------------------------------------------------
 
-@njit
 def mc_GCIR(reps, periods, v0, k, theta, dt, eta, G):
     '''returns N cir trajs'''
     V = np.empty(shape=(periods+1, reps))
@@ -61,30 +58,8 @@ def MC(rand, times, reps, p_reps, sigma, dt, r0, b, B, v0, k, theta, eta, a, th)
 
 
 
-def __warmup():
-    """numba warmup"""
-    times = 2
-    p_reps = 1
-    a = .1
-    times = 2
-    dt = .5
-    v0 = .1
-    k = .1
-    theta = .1
-    eta = .1
-    r0 = .1
-    sigma = .1
-    W = np.random.normal(size=(2, times, p_reps)) 
-    A = np.full(fill_value=a, shape=((times, p_reps))) 
-    TH = mc_GCIR(p_reps, times, v0, k, theta, dt, eta, W[0]) 
-    R = HW(times, p_reps, r0, TH, A, dt, sigma, W[1])
-    return
-
 
 def main():
-    __warmup()
-##    if name=='nt':
-##        _=system('cls')
     rand = np.random.RandomState(seed=4628)
     # mc params
     reps = 1<<int(input("log_2 of reps? "))

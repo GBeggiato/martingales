@@ -1,10 +1,8 @@
 from time import perf_counter
 import numpy as np
 import matplotlib.pyplot as plt
-from numba import njit
 
 
-@njit
 def add_jumps(reps, times, dt, lda, muj, sigmaj, P, G):
     '''returns the jump component for a diffusion process'''    
     G += muj-sigmaj*sigmaj*.5
@@ -22,7 +20,6 @@ def add_jumps(reps, times, dt, lda, muj, sigmaj, P, G):
     return np.reshape(P, (times, reps))
 
     
-@njit
 def mc_jdiff(reps, times, mu, sigma, dt, s0, lda, muj, sigmaj, W, P, G):
     '''returns N GMB trajs,with a jump component'''
     x = np.empty(shape=(times+1, reps))
