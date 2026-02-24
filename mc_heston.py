@@ -27,7 +27,7 @@ from time import perf_counter
 
 ### little slower with smaller arrays,
 ### but great with memory manag and larger arrays
-def MC_heston(rand, reps, periods, dt, v0, k, theta, eta, rho, mu, s0):
+def MC_heston(rand: np.random.RandomState, reps: int, periods: int, dt: float, v0: float, k: float, theta: float, eta: float, rho: float, mu: float, s0: float):
     ''' returns N trajectories from an Heston model'''
     v = np.full(shape=reps, fill_value=v0)
     X = np.empty(shape=(periods+1, reps))
@@ -45,7 +45,7 @@ def MC_heston(rand, reps, periods, dt, v0, k, theta, eta, rho, mu, s0):
 
 #-------------------------------------------
 
-def MC(rand, reps, t_reps, periods, dt, v0, k, theta, eta, rho, mu, s0):
+def MC(rand: np.random.RandomState, reps: int, t_reps: int, periods: int, dt: float, v0: float, k: float, theta: float, eta: float, rho: float, mu: float, s0: float):
     ES = np.zeros(shape=periods+1, dtype=np.double)
     ERR = np.zeros(shape=periods+1, dtype=np.double)
     print("%12d"%reps)

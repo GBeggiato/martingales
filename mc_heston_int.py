@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 from time import perf_counter
 
 
-def mc_cir(rand, reps, periods, dt, k, th, eta, rho, v0, pos=None):
+def mc_cir(rand: np.random.RandomState, reps: int, periods: int, dt: float, k: float, th: float, eta: float, v0: float, pos=None):
     ''' returns N cir trajectories and the relative integral'''
     ### create vol and int with small dt
     Z = np.empty(shape=(periods+1, reps))
@@ -24,7 +24,7 @@ def mc_cir(rand, reps, periods, dt, k, th, eta, rho, v0, pos=None):
     return Z, Int
 
 
-def mc_heston(rand, s_reps, s0, vol, int_vol, th, k, eta, rho, s_periods, s_dt, mu):
+def mc_heston(rand: np.random.RandomState, s_reps: int, s0: float, vol: np.ndarray, int_vol: np.ndarray, th: float, k: float, eta: float, rho: float, s_periods: int, s_dt: float, mu: float):
     ''' generates N heston trajectories, starting from a
     volatility and its integral of the same length'''
     S  = np.empty(shape=(s_periods+1, s_reps))
@@ -37,7 +37,7 @@ def mc_heston(rand, s_reps, s0, vol, int_vol, th, k, eta, rho, s_periods, s_dt, 
     return S
 
 
-def MC(rand, v_reps, pv_reps, v_steps, v_dt, k, theta, eta, rho, v0, s_reps, s0, s_periods, s_dt, mu):
+def MC(rand: np.random.RandomState, v_reps, pv_reps, v_steps, v_dt, k, theta, eta, rho, v0, s_reps, s0, s_periods, s_dt, mu):
     fm = np.zeros(shape=s_periods+1, dtype=np.double)
     sm = np.zeros(shape=s_periods+1, dtype=np.double)
     pos = np.linspace(start=0, stop=v_steps-1, num=s_periods+1, dtype=np.int32)

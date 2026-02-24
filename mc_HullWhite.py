@@ -5,7 +5,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 
-def HW(times, reps, r0, th, a, dt, sigma, W):
+def HW(times: int, reps: int, r0: float, th: float, a: np.ndarray, dt: float, sigma: float, W: np.ndarray):
     '''1 factor Hull-White model
     W, th and a are matrix of shape (times, reps)'''
     r = np.empty(shape=(times+1, reps))
@@ -17,7 +17,7 @@ def HW(times, reps, r0, th, a, dt, sigma, W):
 
 #------------------------------------------------------------------------------
 
-def mc_GCIR(reps, periods, v0, k, theta, dt, eta, G):
+def mc_GCIR(reps: int, periods: int, v0: float, k: float, theta: float, dt: float, eta: float, G: np.ndarray):
     '''returns N cir trajs'''
     V = np.empty(shape=(periods+1, reps))
     V[0] = v0
@@ -30,7 +30,7 @@ def mc_GCIR(reps, periods, v0, k, theta, dt, eta, G):
 
 #------------------------------------------------------------------------------
 
-def MC(rand, times, reps, p_reps, sigma, dt, r0, b, B, v0, k, theta, eta, a, th):
+def MC(rand: np.random.RandomState, times: int, reps: int, p_reps: int, sigma: float, dt: float, r0: float, b: float, B: float, v0: float, k: float, theta: float, eta: float, a: float):
     fm = np.zeros(shape=times+1)
     sm = np.zeros(shape=times+1)
     tot = int(reps//p_reps)

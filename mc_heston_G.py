@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 from time import perf_counter
 
 
-def mc_GCIR(rand, reps, periods, v0, k, theta, dt, eta):
+def mc_GCIR(rand: np.random.RandomState, reps: int, periods: int, v0: float, k: float, theta: float, dt: float, eta: float):
     '''returns N cir trajs and the shocks that correlate in the Heston model'''
     V = np.empty(shape=(periods+1, reps))
     G = rand.normal(size=(periods, reps))
@@ -16,7 +16,7 @@ def mc_GCIR(rand, reps, periods, v0, k, theta, dt, eta):
     return V, G
 
 
-def mc_GHes(rand, reps, V, G, s0, mu, periods, dt, rho):
+def mc_GHes(rand: np.random.RandomState, reps: int, V: np.ndarray, G: np.ndarray, s0: float, mu: float, periods: int, dt: float, rho: float):
     '''returns N heston trajs, starting from a single vol and the correlated shocks'''
     X = np.empty(shape=(periods+1, reps))
     W = rand.normal(size=(periods, reps), scale=np.sqrt(1-rho*rho))
@@ -30,7 +30,7 @@ def mc_GHes(rand, reps, V, G, s0, mu, periods, dt, rho):
     return X
 
 
-def MC(rand, v_reps, pv_reps, periods, v0, k, theta, dt, eta, s_reps, s0, mu, rho):
+def MC(rand: np.random.RandomState, v_reps: int, pv_reps: int, periods: int, v0: float, k: float, theta: float, dt: float, eta: float, s_reps: int, s0: float, mu: float, rho: float):
     fm = np.zeros(shape=periods+1)
     sm = np.zeros(shape=periods+1)
     print("%30d"%(v_reps*s_reps))

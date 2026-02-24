@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 
 #-------------------------------------
 
-def mc_bb(rand, reps, steps, dt, a, b):
+def mc_bb(rand: np.random.RandomState, reps: int, steps: int, dt: float, a: float, b: float):
     '''mc over a browinian bridge'''
     ax = np.arange(steps+1)*dt
     x = np.empty(shape=(steps+1, reps))
@@ -28,7 +28,7 @@ def mc_bb(rand, reps, steps, dt, a, b):
 
 #-------------------------------------------
 
-def brownian_excursion(rand, reps, steps, dt, b_reps=1<<10):
+def brownian_excursion(rand: np.random.RandomState, reps: int, steps: int, dt: float, b_reps:int=1<<10):
     '''generates some brownian excursion processes'''
     be = np.empty(shape=(steps+1, reps))
     i = 0

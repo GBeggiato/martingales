@@ -3,7 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 
-def mc_GBM(rand, reps, times, mu, sigma, dt, s0):
+def mc_GBM(rand: np.random.RandomState, reps: int, times: int, mu: float, sigma: float, dt: float, s0: float):
     '''returns N GMB trajs, as a matrix'''
     x = np.empty(shape=(times+1, reps)) 
     x[1:] = (mu-.5*sigma*sigma)*dt + rand.normal(size=(times, reps), scale=np.sqrt(dt)*sigma)
@@ -14,7 +14,7 @@ def mc_GBM(rand, reps, times, mu, sigma, dt, s0):
     return x
 
 
-def MC(rand, reps, p_reps, times, mu, sigma, dt, s0):
+def MC(rand: np.random.RandomState, reps: int, p_reps: int, times: int, mu: float, sigma: float, dt: float, s0: float):
     print("%16d"%reps)
     ES = np.zeros(shape=times+1, dtype=np.double)
     ERR = np.zeros(shape=times+1, dtype=np.double)
@@ -37,7 +37,7 @@ def MC(rand, reps, p_reps, times, mu, sigma, dt, s0):
     return ES, ERR
 
 
-def mc_plot(dt, ES, ERR):
+def mc_plot(dt: float, ES: np.ndarray, ERR: np.ndarray):
     '''simple MC plotting routine'''
     s0 = ES[0]
     ax = [dt*i for i in range(len(ES))]
